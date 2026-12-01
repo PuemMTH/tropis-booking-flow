@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TROPIS · เส้นทางการนัดทดสอบ TBST</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f8;--card:#fff;--ink:#152635;--muted:#42576a;--line:#077e70;--branch:#8755b8;--border:#d5dfe7;--chip:#e1f5ee;--chip-ink:#064c42}
+@media(prefers-color-scheme:dark){:root{--bg:#10171e;--card:#19242e;--ink:#edf5fa;--muted:#b6c9d7;--line:#4bd8bb;--branch:#cdabf5;--border:#394b59;--chip:#19473e;--chip-ink:#d0fff1}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}main{max-width:58rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem)}h1{font-size:clamp(1.65rem,4vw,2.7rem);line-height:1.2;margin:.25rem 0 .65rem}h2,h3,p{margin:0}h2{font-size:1.2rem}h3{font-size:1rem}.eyebrow,.meta{color:var(--muted);font-size:.88rem}.eyebrow{letter-spacing:.12em;font-weight:700}.roles,footer{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:.8rem}.roles p+p{margin-top:.35rem}nav{margin-bottom:1rem;color:var(--muted)}.key{color:var(--line)}.alt{color:var(--branch)}.timeline,.branches{list-style:none;margin:0;padding:0}.stage{position:relative;margin-left:.45rem;padding:0 0 1.05rem 1.15rem;border-left:3px solid var(--line)}.stage:last-child{padding-bottom:0;border-color:transparent}.stage::before{content:"";position:absolute;left:-8px;top:1.05rem;width:13px;height:13px;border-radius:50%;background:var(--line);box-shadow:0 0 0 4px var(--bg)}article{padding:.75rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:.7rem}.branches{margin:.4rem 0 0 .45rem;border-left:2px solid var(--branch);padding-left:.8rem}.branches li{position:relative;padding:.45rem 0 0}.branches li::before{content:"";position:absolute;top:1.27rem;left:-.8rem;width:.65rem;border-top:2px solid var(--branch)}.case{font:700 .79rem ui-monospace,monospace;color:var(--branch);white-space:nowrap;margin-right:.35rem}.state{display:inline-block;background:var(--chip);color:var(--chip-ink);border-radius:.35rem;padding:0 .38em;font-weight:650}.meta{margin-top:.3rem}footer ul{padding-left:1.2rem;margin:.4rem 0}a{color:var(--line)}
+</style>
+<main>
+<header><p class="eyebrow">TROPIS-AI / BOOKING FLOW</p><h1>เส้นทางการนัดทดสอบ TBST</h1><p>เลือกวัน → รอนัด → มีนัด → มาถึงสถานที่และให้พยาบาลบันทึก</p></header>
+<section class="roles" aria-label="บทบาท"><h2>5 บทบาทในกระบวนการ · 4 บทบาทใช้ระบบโดยตรง</h2>
+<p><b>ใช้งานโดยตรง:</b> อาสาสมัคร / ผู้ปกครอง (LINE), พยาบาล, ผู้ช่วยวิจัย และผู้ดูแลระบบ (เว็บเจ้าหน้าที่)</p><p><b>ผู้วิจัยหลัก:</b> อนุมัติรอบยกเว้น แต่ไม่ได้ระบุว่าต้องเข้าเว็บ ระบบอัตโนมัติไม่ใช่บทบาทของคน</p></section>
+<nav aria-label="คำอธิบายเส้น"><b class="key">●</b> เส้นทางหลัก &nbsp; <b class="alt">├─</b> เคสแยก &nbsp; <span class="state">สถานะของอาสาสมัคร</span></nav>
+<ol class="timeline" aria-label="เส้นทางการนัด">
+<li class="stage"><article><h2><span class="case">CASE 1</span> เลือกวันที่สะดวก</h2><p><b>อาสาสมัคร / ผู้ปกครอง</b> เปิดเมนู LINE ยอมรับเงื่อนไขข้อมูล เลือกผู้ใหญ่ / เด็ก และเลือกได้สูงสุด 3 วัน</p><p class="meta">ส่งสำเร็จ → ได้รหัสคิว → <span class="state">รอนัด · WAITING</span> ยังไม่มีวันนัด</p></article>
+<ul class="branches"><li><h3><span class="case">CASE 2</span> วันนั้นเลือกไม่ได้</h3><p>เช่น วันฉีดหรือวันอ่านผลตรงวันหยุด → เลือกวันอื่น ยังไม่เปลี่ยนสถานะ</p></li></ul></li>
+<li class="stage"><article><h2><span class="case">CASE 5</span> คนครบ 5 ขึ้นไป: เปิดและยืนยันรอบ</h2><p><b>พยาบาล</b> ดูยอดคนสะดวกแยกผู้ใหญ่ / เด็ก กำหนดเวลาและจำนวนรับ แล้วกดยืนยัน</p><p class="meta">ผู้ช่วยวิจัยเข้าช่วงจัดรอบ แต่ brief ยังไม่แยกสิทธิ์จากพยาบาล</p></article>
+<ul class="branches"><li><h3><span class="case">CASE 3</span> ยังไม่ครบ 5 ก่อนเปิดรอบ</h3><p>ยังเปิดรอบปกติไม่ได้ → คงสถานะ <span class="state">รอนัด · WAITING</span></p></li>
+<li><h3><span class="case">CASE 4</span> เปิดรอบต่ำกว่า 5 เป็นข้อยกเว้น</h3><p><b>ผู้วิจัยหลัก</b> อนุมัติ → <b>ผู้ดูแลระบบ</b> เปิดรอบและบันทึกเหตุผล → ไปขั้นส่งนัดด้านล่าง</p></li></ul></li>
+<li class="stage"><article><h2>ระบบจัดคนเข้ารอบและส่งนัดทาง LINE</h2><p>ส่งวันฉีด เวลา สถานที่ และวันอ่านผล → <span class="state">รอนัด · WAITING</span> → <span class="state">มีนัด · BOOKED</span></p></article>
+<ul class="branches"><li><h3><span class="case">CASE 6</span> อาสาสมัคร / ผู้ปกครองกดยกเลิกนัด</h3><p>กดผ่าน LINE → <span class="state">มีนัด · BOOKED</span> → <span class="state">ยกเลิก · CANCELLED</span></p></li></ul></li>
+<li class="stage"><article><h2><span class="case">CASE 8</span> วันก่อนนัด: รอบปกติยังครบ 5 ขึ้นไป</h2><p><b>ระบบ</b> ส่งข้อความเตือนทาง LINE → ยังคง <span class="state">มีนัด · BOOKED</span></p></article>
+<ul class="branches"><li><h3><span class="case">CASE 7</span> รอบปกติที่ยืนยันแล้วเหลือต่ำกว่า 5</h3><p>แจ้งเลื่อนทั้งรอบ → <span class="state">มีนัด · BOOKED</span> → <span class="state">รอนัด · WAITING</span></p></li></ul></li>
+<li class="stage"><article><h2><span class="case">CASE 9</span> วันฉีด: ตรวจรหัสคิวที่สถานที่นัด</h2><p>ก่อนบันทึกยังเป็น <span class="state">มีนัด · BOOKED</span> การมาถึงไม่ใช่สถานะแยก</p></article>
+<ul class="branches"><li><b>มาถึงสถานที่</b> → พยาบาลบันทึก <span class="state">มาตามนัด · ATTENDED</span></li><li><b>ไม่มาตามนัด</b> → พยาบาลบันทึก <span class="state">ไม่มาตามนัด · NO_SHOW</span></li></ul></li>
+</ol>
+<footer><h2>จุดที่ยังต้องตกลง</h2><ul><li>รอบยกเว้นต่ำกว่า 5 คนจะผ่านการตรวจรอบก่อนวันฉีดอย่างไร</li><li>หลังแจ้งเลื่อน จะใช้วันสะดวกเดิมหรือให้กลับมาเลือกใหม่</li></ul><p class="meta">ผู้ดูแลระบบแก้ปฏิทินวันหยุดได้ ซึ่งมีผลกับ CASE 2 · ที่มา: TROPIS_booking_dev_brief.pptx สไลด์ 4–9</p></footer>
+</main>
+</html>
